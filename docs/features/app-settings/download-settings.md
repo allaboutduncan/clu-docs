@@ -37,9 +37,6 @@ For the [File Downloads](../../features/file-downloads/index.md) feature, you ca
 
 ## Search Variant Settings
 
-!!! info "New in v6.0"
-    Search Variant Settings are new in **v6.0**.
-
 Configure how GetComics handles different publication types and format variants during search matching.
 
 | Setting | Description |
@@ -47,12 +44,9 @@ Configure how GetComics handles different publication types and format variants 
 | **Publication Types** | Comma-separated types that create a **different series** (e.g. "Batman Annual" is distinct from "Batman"). Example: `annual,quarterly`. |
 | **Variant Types** | Comma-separated format variants that can optionally be **accepted** when searching (e.g. TPB, Omnibus, Hardcover editions). |
 | **One-Shot Folders** | Folder names whose files are **unrelated single issues** (e.g. one-shots). In bulk metadata, each file in these folders is matched **individually** from its own filename and **no** `cvinfo`/`series.json` is written. Matched by folder name. |
-| **Download Packs** *(new in v6.5)* | Whether automatic downloads may satisfy a missing issue with a **multi-issue pack**. See below. |
+| **Download Packs** | Whether automatic downloads may satisfy a missing issue with a **multi-issue pack**. See below. |
 
 ### Download Packs
-
-!!! info "New in v6.5"
-    A switch on the **Search Variant Settings** card.
 
 A **pack** is a download that holds **more than one issue** — "Batman #1–50", or the "#1–15" part of a GetComics post that's been split into several downloads.
 
@@ -86,9 +80,6 @@ A **pack** is a download that holds **more than one issue** — "Batman #1–50"
 
 ## GetComics Wanted Issues Simulation
 
-!!! info "New in v6.0"
-    The wanted-issues simulation is new in **v6.0**.
-
 Simulate the full wanted-issues search across all tracked series. It shows exactly what *would* be searched, found, scored, and downloaded — **without making any actual downloads** — so you can tune your matching before letting auto-download run.
 
 Optionally enter a **Series ID** to simulate a single series (leave empty for all), then click **Run Simulation**. Results are summarized into counts — **Searched**, **Accept**, **Fallback**, **No Match**, **No Results** — with a per-issue table (Series, Issue, Year, Decision, Score, Best Match, All Results).
@@ -96,9 +87,6 @@ Optionally enter a **Series ID** to simulate a single series (leave empty for al
 <!-- TODO: screenshot — GetComics Wanted Issues Simulation results -->
 
 ## Client API Access
-
-!!! info "New in v6.0"
-    The client API token is new in **v6.0**.
 
 Generate a long-lived **bearer token** for the offline mobile/desktop reader app. The client sends it as `Authorization: Bearer <token>` on every request to `/api/v1/*`.
 
@@ -112,9 +100,6 @@ Generate a long-lived **bearer token** for the offline mobile/desktop reader app
     Anyone with this token can read your library and reading progress over `/api/v1/*`. Rotate it to revoke access from old clients.
 
 ### Per-user tokens
-
-!!! info "New in v6.2"
-    In a [multi-user install](../users/index.md), a bearer token identifies **a specific person**.
 
 The token on this page is the **legacy global token**. It still works and resolves to the [Store Owner](../users/roles.md), so existing clients keep running untouched.
 
@@ -133,7 +118,7 @@ Alongside it, every account has its own tokens, minted either by that user from 
 ![Komga Reading Sync](../../assets/settings/komga-sync.png){: .center-image}
 
 !!! info "Komga sync is shared, not per user"
-    Komga sync targets a **single shared server and account**, attributed to the [Store Owner](../users/roles.md). In a multi-user install everyone's imported progress lands on that one connection. See [Per-User Data](../users/personal-data.md#still-shared).
+    Komga sync targets a **single shared server and account**, attributed to the [Store Owner](../users/roles.md). In a multi-user install everyone's imported progress lands on that one connection. See [Per-User Data](../users/personal-data.md#still-shared). [Kavita sync](#kavita-reading-sync) is per user.
 
 This section allows you to import your reading progress from Komga. Once imported, your reading history will be available in all [Library Insights](../../features/insights/index.md) sections. This will allow you to see your reading progress in the context of your entire collection.
 
@@ -165,10 +150,89 @@ This section will display the status of the sync between CLU and Komga. It will 
 - **Test Connection:** Tests the connection to your Komga server. If successful, it will display a *Connected* indicator.
 - **Sync Now:** Triggers an immediate sync between CLU and Komga. You can trigger a one-time sync anytime you'd like by clicking this button.
 
-## Download client groups
+## Kavita Reading Sync
 
-!!! info "New in v6.3"
-    Download clients now belong to a **group**, and the "only one active client" rule is scoped **per group**.
+![Kavita Reading Sync](../../assets/settings/kavita-sync.png){: .center-image}
+
+This section imports reading history and in-progress books from a Kavita server into CLU. Like the Komga sync, it is **one way**: CLU reads from Kavita and never writes to it.
+
+!!! info "Kavita sync is per user"
+    Unlike [Komga sync](#komga-reading-sync), Kavita sync is **per user**. Kavita only reports reading progress for the account a key belongs to, so the setup is split in two:
+
+    - The **[Store Owner](../users/roles.md)** sets the server, the library path mapping and the schedule here.
+    - **Each user** links their own Kavita auth key under [My Account → Kavita](../users/my-account.md#kavita), and their Kavita progress lands on their own CLU account.
+
+    On a single-user install you do both yourself.
+
+### Server URL
+
+The full URL of your Kavita server, starting with `http://` or `https://` (for example `http://192.168.1.100:5000`). There is no username or password here, because each user supplies their own auth key.
+
+!!! warning "Changing the server URL resets what CLU remembers importing"
+    CLU keeps a log of what it has imported from Kavita so that a read you later un-mark in CLU isn't imported again. That log belongs to the server it came from, so pointing CLU at a different Kavita server clears it.
+
+### Library Path Mapping
+
+For each library configured in CLU, enter the folder **Kavita** sees those same files at (the **Kavita Path Prefix**, for example `/comics`). Files are matched on the path relative to that prefix.
+
+A file that no mapping covers is matched by its **filename** instead, so the mapping is optional but recommended:
+
+- A filename that exists exactly once in CLU is matched.
+- A filename that exists in more than one place is matched only if its parent folder name also agrees. Otherwise it is skipped rather than risk marking the wrong comic as read.
+
+### Sync Schedule
+
+| Field | Description |
+| --- | --- |
+| **Frequency** | **Disabled** *(default)*, **Daily** or **Weekly**. |
+| **Time** | When the sync runs, shown in your configured [timezone](system-settings.md). |
+| **Day** | The day of the week. Shown only for a **Weekly** schedule. |
+| **Next run** | When the next scheduled sync will happen. |
+
+A scheduled run syncs **every linked user** whose key is still valid. After the first sync, a series that Kavita says hasn't been read since the previous sync is skipped, so later runs are quick.
+
+### Linked Accounts
+
+A table of every CLU user who has linked a Kavita account: the **CLU user**, the **Kavita user** their key belongs to, a **Status**, the **Last sync** time with a short summary of what that run found, and how many issues were imported as **Read** and **In progress**.
+
+| Status | Meaning |
+| --- | --- |
+| **Linked** | The key works and the last sync succeeded. |
+| **Last sync failed** | The last run hit an error (shown beside the badge), such as the Kavita server being unreachable. Whatever was imported before the error is kept, and the next run tries again. |
+| **Key rejected** | Kavita refused the user's auth key. That user is skipped until they save a new key under [My Account](../users/my-account.md#kavita). |
+
+No one's auth key is ever shown here. Keys are stored encrypted.
+
+### Save and Sync Everyone Now
+
+- **Save:** The Kavita settings are saved with the **Save** button for the Download and API tab.
+- **Sync Everyone Now:** Saves any unsaved Kavita settings, then starts a sync for every linked user in the background. Only one Kavita sync runs at a time, so this is refused while another one (scheduled, or started by a user) is still going.
+
+There is no **Test Connection** button here. The connection is tested when a user saves their auth key.
+
+### What gets imported
+
+**Kavita only ever adds to CLU.** Nothing you've already recorded in CLU is overwritten or removed.
+
+| In Kavita | In CLU |
+| --- | --- |
+| An issue you finished | Marked **read**, with Kavita's read date. If CLU already has it as read, CLU's entry is left as it is, including its date and time spent. |
+| An issue you're partway through | Marked **In Progress** at Kavita's page, so opening it resumes where you left off. Your position only moves if Kavita is further along, or if Kavita's progress is the more recent of the two. Time spent is kept. |
+| An issue you un-marked as read in CLU after it was imported | Not imported again. |
+
+Imported reads appear in all [Library Insights](../insights/index.md) sections and the reading timeline, with publisher and credits filled in from CLU's own file data.
+
+Some progress is skipped, and the sync summary says how much:
+
+| Summary text | Why it was skipped |
+| --- | --- |
+| **already up to date in CLU** | CLU already has the read, or is at least as far along. |
+| **not found in CLU** | No path mapping or filename matched. Check the [Library Path Mapping](#library-path-mapping_1). |
+| **matched more than one CLU file** | The filename exists in several places and no mapping settled it. |
+| **outside your folders** | The file is in a folder the user hasn't been [granted](../users/library-and-folder-access.md). |
+| **not a single comic file** | Kavita's entry is an EPUB, or spans several files, so its progress can't be assigned to one comic. |
+
+## Download client groups
 
 | Group | Clients | Docs |
 | --- | --- | --- |

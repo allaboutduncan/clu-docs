@@ -19,7 +19,7 @@ The Settings page is organized into tabs:
 
 * **Libraries** — Add, edit, pause, and remove [libraries](libraries.md)
 * **File Processing** — [File monitoring, renaming, trash, and cleanup](file-settings.md) settings
-* **Download and API** — [Download provider priority, search variants, the client API token, and Komga sync](download-settings.md)
+* **Download and API** — [Download provider priority, search variants, the client API token, and Komga and Kavita reading sync](download-settings.md)
 * **Metadata Providers** — [Configure and prioritize metadata providers](metadata.md) per library
 * **Download Clients** — [Usenet](../usenet/index.md) and [DC++](../dcpp/index.md) download clients, indexers, and [Source Priority](../usenet/source-priority.md)
 * **System and Performance** — [Timeouts, timezone, cache, logging, and ComicInfo.xml cleanup](system-settings.md)

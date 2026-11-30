@@ -1,19 +1,20 @@
 ---
-description: Set your own theme, dashboard layout, and API tokens from the My Account page
+description: Set your own theme, dashboard layout, API tokens, and Kavita reading sync from the My Account page
 ---
 
 # My Account
 
-!!! info "New in v6.3"
-    **Appearance** and **Dashboard Layout** are new in **v6.3**. The **API Tokens** pane arrived in v6.2.
+!!! info "New in v7.5"
+    The **Kavita** pane is new in **v7.5**. **Appearance** and **Dashboard Layout** arrived in v6.3, and **API Tokens** in v6.2.
 
-**My Account** (`/account`) is where *every* user — Reader included — manages the things that belong to them alone. It has three panes.
+**My Account** (`/account`) is where *every* user — Reader included — manages the things that belong to them alone. It has four panes.
 
 | Pane | What it controls | Who can change it |
 | --- | --- | --- |
 | **Appearance** | Your Bootswatch theme. | Every user, for themselves. |
 | **Dashboard Layout** | The order of the homepage sections, and which are hidden. | Every user, for themselves. |
 | **API Tokens** | Your own tokens for `/api/v1` and the mobile/desktop clients. | Every user, for themselves. A Store Owner can also mint and revoke tokens for any account from [Settings → Users](managing-users.md). |
+| **Kavita** | Your own Kavita auth key, for importing what you've read in Kavita. | Every user, for themselves, once the Store Owner has [set up the Kavita server](../app-settings/download-settings.md#kavita-reading-sync). |
 
 ## Getting there
 
@@ -91,6 +92,45 @@ OPDS readers authenticate with **HTTP Basic Auth** using the account's own usern
 ### Revoking a token
 
 Revoking takes effect immediately. Any client still using that token starts getting **401** on its next call, so re-authenticate the client with a fresh token before you revoke the old one if you want no interruption.
+
+## Kavita
+
+!!! info "New in v7.5"
+    Requires **Kavita 0.9 or newer**.
+
+<!-- TODO: screenshot — My Account, Kavita pane (assets/users/account-kavita.png) -->
+
+Import what you've read in Kavita into your CLU account. Nothing is sent to Kavita, and anything you've already read in CLU is left as it is. See [what gets imported](../app-settings/download-settings.md#what-gets-imported) for the full rules.
+
+!!! info "The Store Owner sets up the server first"
+    Until the Store Owner has added the Kavita server under [Settings → Download and API](../app-settings/download-settings.md#kavita-reading-sync), this pane shows *"Kavita sync has not been set up on this server"* and there is nothing to fill in.
+
+### Linking your Kavita account
+
+1. In **Kavita**, open **User Settings → Manage Auth Keys** and create a key.
+2. In CLU, open **My Account → Kavita** and paste it into **Your Kavita auth key**.
+3. Click **Save and Test**. CLU checks the key with Kavita before storing it, so a bad key is rejected on the spot.
+
+Once linked, the badge changes from **Not linked** to **Linked**, and the pane shows the Kavita user the key belongs to. The key is stored encrypted, is never shown again, and is only used to read your own progress. To replace it, paste a new key and click **Save and Test** again.
+
+### Syncing
+
+Your progress is imported on the [schedule the Store Owner set](../app-settings/download-settings.md#sync-schedule_1). Click **Sync Now** to import it immediately. The sync runs in the background and reports how many issues came in as **read** and **in progress**.
+
+After a sync the pane shows the **Last sync** time, what was **Imported last time**, and a one-line summary of everything else Kavita reported, such as issues that were already up to date or [could not be matched to a file in CLU](../app-settings/download-settings.md#what-gets-imported). Only progress on files in [folders you've been granted](library-and-folder-access.md) is imported.
+
+| Badge | Meaning |
+| --- | --- |
+| **Not linked** | No auth key saved. |
+| **Linked** | The key works and the last sync succeeded. |
+| **Last sync failed** | The last run hit an error, shown in red below the summary. The next run tries again. |
+| **Key rejected** | Kavita refused your key, usually because it was deleted or regenerated in Kavita. Scheduled syncs skip you until you save a new one. |
+
+Only one Kavita sync runs at a time for the whole install, so **Sync Now** is refused while a scheduled run or another user's sync is still going. Try again in a moment.
+
+### Unlinking
+
+**Unlink** makes CLU forget your auth key and stop importing your progress. Reading history that was already imported stays in CLU.
 
 ## No migration on upgrade
 

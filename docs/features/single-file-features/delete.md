@@ -16,4 +16,4 @@ The **Delete File** utility removes an individual comic issue from disk. A confi
 
 If the [Trash Can](../app-settings/file-settings.md#trash-can) is enabled in settings, deleted files are moved to `/cache/trash` rather than being permanently destroyed, allowing you to restore them if deleted by mistake.
 
-See [File Management: Delete & Trash](../file-management/delete.md#soft-delete--the-trash-can) for full details on recovery and size-based trash eviction.
+See [File Management: Delete & Trash](../file-management/delete.md#soft-delete-the-trash-can) for full details on recovery and size-based trash eviction.

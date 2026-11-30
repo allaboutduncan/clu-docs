@@ -62,6 +62,7 @@ nav:
       - Why CLU?: why-clu.md
       - Quickstart: getting-started/quickstart.md
       - Guided Setup: getting-started/guided-setup.md
+      - Config Installation: features/app-settings/install.md
 
   # Follows the Guided Setup step order
   - Set Up CLU:
