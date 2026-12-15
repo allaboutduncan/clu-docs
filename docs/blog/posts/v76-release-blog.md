@@ -1,5 +1,5 @@
 ---
-title: v7.6 - OPDS for Reader Apps, Smarter Duplicates, & Single Sign-On
+title: v7.6 - OPDS Enhancements, Smarter Duplicates, & Single Sign-On
 date: 2026-12-15
 categories:
   - Releases
@@ -15,7 +15,7 @@ Alongside that, **Library Health checks duplicates by their pages** instead of t
 <!-- more -->
 ### OPDS: A Real Catalog for Reader Apps
 
-<!-- TODO: screenshot — the CLU catalog in a reader app (assets/collection/opds-root.png) -->
+![OPDS RootSetup](../../assets/collection/opds-root.webp){ .center-image .thirty }
 
 I'll start with the bug that kicked this off. Every OPDS entry linked to the same download and cover URLs the web app uses, and those sit behind the login page. A reader app has no browser session, so once you set a password, an app could browse the feed but every cover and every download was refused. The tests didn't catch it because the test app stubbed those routes out. That's fixed: everything an OPDS feed links to now lives under `/opds` and accepts the same credentials the feed did.
 
@@ -59,8 +59,6 @@ A new **Same pages** tier catches the case nothing else could. Writing ComicInfo
 
 The suggested keeper also changed. **A copy with more pages now beats a tagged copy that's missing some**, and each group shows why it suggested the one it did.
 
-<!-- TODO: screenshot — Duplicate Files with Verified, Not verified and different-covers groups (assets/settings/duplicates.png) -->
-
 Details are on the [Duplicates](../../features/problem-files/duplicates.md) page.
 
 ***
@@ -69,7 +67,7 @@ Details are on the [Duplicates](../../features/problem-files/duplicates.md) page
 
 A lot of you already put CLU behind Authentik, Authelia, oauth2-proxy or Tailscale, and then logged in a second time on CLU's own page. Others never set a CLU password at all and relied on the proxy, which left the port open to anything that could reach it directly.
 
-<!-- TODO: screenshot — Settings → System → Single Sign-On (assets/users/sso-settings.png) -->
+![SSO Settings](../../assets/users/sso-settings.png){ .center-image }
 
 **Settings → System → Single Sign-On** lets CLU take the user from the proxy's headers. You list the proxy's address, name the username and groups headers (Authentik's are the defaults, and the page lists Authelia's and oauth2-proxy's), and map groups to roles. New users can get an account on their first visit.
 
@@ -88,7 +86,7 @@ It's off until you turn it on. Everything is on the new [Single Sign-On](../../f
 
 The Settings page had grown to nine tabs and about 35 sections, and the tab names no longer matched what was in them. Finding the timezone meant knowing it lived under System and Performance.
 
-<!-- TODO: screenshot — the Settings sidebar (assets/settings/app-settings.png) -->
+![Revised App Settings](../../assets/settings/app-settings.png){ .center-image }
 
 It's now a **sidebar**, grouped like the Guided Setup: **Library**, **Files**, **Downloads**, **Integrations**, **Appearance** and **System**. There's a search box at the top. One section shows at a time, and its name is in the address, so `/config#naming` takes you straight to Naming and Rename.
 
