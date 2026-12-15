@@ -10,7 +10,7 @@ It checks your default settings, asks what you want to do with CLU, and then sho
 
 On an existing install, it works as a **health check**: what is configured, what is broken, and highlights what's not being used.
 
-Guided Setup doesn't replace [Settings](../features/app-settings/index.md). A change in one, shows up in the other. Each step also links to the matching Settings tab for the options the walkthrough doesn't cover.
+Guided Setup doesn't replace [Settings](../features/app-settings/index.md). A change in one, shows up in the other. Each step also links to the matching Settings section for the options the walkthrough doesn't cover.
 
 ![Guided Setup](../assets/settings/guided02.png){: .center-image}
 
@@ -27,7 +27,7 @@ Users are never redirected and never see the banner.
 
 You can re-run Guided Setup at any time from either of these:
 
-- The **Run Guided Setup** button above the tabs on the [Settings](../features/app-settings/index.md) page.
+- **Run Guided Setup** in the **More** menu on the [Settings](../features/app-settings/index.md) page.
 - **gear <i class="bi bi-gear-fill"></i> menu → Guided Setup**, between Settings and Schedules.
 
 ## Step 1: System Check
@@ -44,7 +44,7 @@ The first step is a read-only check of the install. Each row is an **OK**, a **w
 | **Database storage** | The filesystem holding `/config` is safe for a database. A network share (CIFS/NFS) or the container's own temporary layer is not. | Mount `/config` on local storage or a Docker named volume. See [Volumes and permissions](#volumes-and-permissions). |
 | **/config is writable**<br>**/cache is writable** | CLU can create and delete a file in each. `/config` holds the database, its backups and the logs; `/cache` holds thumbnails and the trash. | Map a volume onto that path that the container user (`PUID:PGID`) can write to. |
 | **Comic folders under /data** | A comics volume is mapped. CLU lists the folders it finds under `/data`; the Libraries step uses that list. | Map your comics folder into the container under `/data` in `docker-compose.yaml` (for example `/mnt/comics:/data/comics`), then recreate the container. An empty `/data` is fine if your libraries are mapped somewhere else, such as `/comics`. |
-| **WATCH folder**<br>**TARGET folder** | The [Folder Monitoring](../features/folder-monitoring/setup.md) folders are outside `/data` and writable. Unset, they default to `/downloads/temp` and `/downloads/processed`. | Set them in **Settings → File Processing** to folders mapped into the container outside `/data`. The container user must be able to write to them. |
+| **WATCH folder**<br>**TARGET folder** | The [Folder Monitoring](../features/folder-monitoring/setup.md) folders are outside `/data` and writable. Unset, they default to `/downloads/temp` and `/downloads/processed`. | Set them in **Settings → Files → Folder Monitoring** to folders mapped into the container outside `/data`. The container user must be able to write to them. |
 | **Libraries** | Shown only when no library exists yet. | Add one in the next steps, or in [Settings → Libraries](../features/app-settings/libraries.md). |
 | **Library: *name*** | One row per enabled library: the path exists, is a folder, and can be read and written. | A missing path usually means the volume mapping changed: check `docker-compose.yaml`, or edit the library's path. A read-only library still works, but renaming, metadata writes and conversion will fail. Give the container user write access, or set `PUID`/`PGID` to the folder's owner. |
 | **Owner account** | The owner account exists and, if login is required, has a password. A single-user, login-free install is OK as it is. | If login is required and the owner has no password, set one in the [Users](#users) step or on the [Users](../features/users/index.md) page. |
@@ -105,7 +105,7 @@ Every step has the same basic layout:
 * Definition of the section
 * Important Fields
 * **Save** (and **Test** where it applies)
-* Link to the full Settings tab
+* Link to the full Settings section
 * Link to the docs 
 
 Each step saves as you go, so there's no "save everything" at the end.

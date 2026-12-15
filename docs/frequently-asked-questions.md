@@ -41,7 +41,7 @@ description: Answers to the most asked questions or things I think you should kn
 
     Your **library** on a network share is fine — CLU reads and writes whole files there. It's `/config` that has to be local, because that's where a database is being written continuously by several workers at once.
 
-    Map `/config` to a **named Docker volume or a local path**. The [Database](features/app-settings/database.md#storage-is-the-most-important-field-on-this-page) tab tells you what you've currently got — and **`overlay` means `/config` was never mounted at all**, so the database dies with the container.
+    Map `/config` to a **named Docker volume or a local path**. The [Database](features/app-settings/database.md#storage-is-the-most-important-field-on-this-page) section tells you what you've currently got — and **`overlay` means `/config` was never mounted at all**, so the database dies with the container.
 
 ??? question "What is the Problem Files page, and why is it empty?"
     It's the report of comics CLU **tried to read and couldn't** — new in **v6.5**, in the gear menu, [Store Owner](features/users/roles.md) only.
@@ -131,7 +131,7 @@ description: Answers to the most asked questions or things I think you should kn
     Username and password still works — the token is an addition, not a replacement. If both are stored, the token wins. See [Metron Authentication](features/app-settings/metadata.md#metron-authentication).
 
 ??? question "How do I change what folder cover art looks like?"
-    Settings → **Personalization** → **Folder Thumbnail Style**, new in **v6.4**. Four styles: Fanned Stack (the default, unchanged from v6.3), Single Image, Isometric Cascade, and 2x2 Mosaic Grid.
+    Settings → **Appearance** → **Site Defaults** → **Folder Thumbnail Style**, new in **v6.4**. Four styles: Fanned Stack (the default, unchanged from v6.3), Single Image, Isometric Cascade, and 2x2 Mosaic Grid.
 
     Picking a style only affects art generated **from that point on**. To restyle art you already have, run **Regenerate All Thumbnails** — from Personalization for every library, or from a top-level folder's <i class="bi bi-three-dots-vertical"></i> menu for one branch. See [Folder Thumbnail Style](features/app-settings/personalization.md#folder-thumbnail-style).
 

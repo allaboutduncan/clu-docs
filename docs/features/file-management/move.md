@@ -1,5 +1,5 @@
 ---
-description: Move files and directories within your comic library using drag-and-drop.
+description: Move files and directories within your comic library using drag-and-drop, or tap-to-select and Move buttons on a phone.
 ---
 
 # Move
@@ -41,6 +41,24 @@ You can select multiple files or directories simultaneously:
 ![Multiple File Selection](../../assets/file/multiple.png){: .center-image }
 
 Once items are selected, you can drag the entire group to a new location at once.
+
+## Selecting and Moving on a Phone or Tablet
+
+!!! info "New in v7.6"
+
+A touch screen has no **SHIFT**, **CTRL** or drag-and-drop, so the File Manager has a **Select** mode and **Move** buttons.
+
+<!-- TODO: screenshot — File Manager on a phone with Select on and the To Source / To Destination buttons (assets/file/mobile-select.png) -->
+
+1. Tap **Select** <i class="bi bi-check2-square"></i> in the page header. Every file and folder row now shows a checkbox.
+2. Tap the files you want to move to select them. To select a folder, tap its checkbox: tapping the folder row itself still opens it, so you can keep browsing while you select.
+3. In the other panel, open the folder you want to move them into.
+4. On the selection bar, tap **To Destination** <i class="bi bi-arrow-right-square"></i> or **To Source** <i class="bi bi-arrow-left-square"></i>. The items move into the folder the *other* panel is showing.
+5. Tap **Done** to leave Select mode and clear the selection.
+
+The Move buttons use the same queue as drag-and-drop, so progress shows in **Action Items** the same way. They're greyed out, with a tooltip saying why, when there is nothing to move: the items are already in that folder, the other panel is showing **Recent Files** or the **Trash**, or a folder would be moved into itself. To bring something back from the Trash, use **Restore**.
+
+The buttons work on a desktop too, if you'd rather click than drag.
 
 ## Create Folder from Files
 

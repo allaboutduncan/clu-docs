@@ -4,6 +4,9 @@ description: All of the Options available in Settings
 
 # File Processing Settings
 
+!!! info "Four sections since v7.6"
+    The old **File Processing** tab is now four sections in the **Files** group of the Settings sidebar, each with its own **Save**: **Folder Monitoring**, **File Processing** (directory and file processing, hidden directories, folder thumbnails), **Naming and Rename**, and **Trash Can**.
+
 All settings related to file moving, renaming and processing are updated in this section.
 
 ![File Settings](../../assets/settings/file-settings.png){: .center-image}
@@ -83,7 +86,7 @@ When enabled, deleted files are moved to a trash folder instead of being permane
     The Trash Can is new in **v6.0**.
 
 !!! note "Missing Issue Configuration moved"
-    The **IGNORED TERMS** and **IGNORED FILES** settings for the [Missing Issue Check](../../features/directory-features/missing.md) now live on the [System and Performance](system-settings.md#missing-issue-configuration) tab.
+    The **IGNORED TERMS** and **IGNORED FILES** settings for the [Missing Issue Check](../../features/directory-features/missing.md) live under [**Settings → Library → Missing Issues**](system-settings.md#missing-issue-configuration).
 
 ## Directory & File Processing Settings
 

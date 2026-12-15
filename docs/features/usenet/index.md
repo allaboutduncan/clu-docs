@@ -6,7 +6,7 @@ description: Download comics from Usenet using SABnzbd or NZBGet and Newznab ind
 
 CLU supports downloading comics from **Usenet** (newsgroups) alongside [Direct Downloads (GetComics)](../file-downloads/index.md) and [DC++](../dcpp/index.md).
 
-Configured from the **Download Clients** tab in Settings, the Usenet subsystem mirrors the modular design of CLU's metadata providers: you connect a download client, add one or more Newznab indexers, and assign Usenet a priority ranking in [Source Priority](source-priority.md).
+Configured under **Settings → Downloads → Clients and Indexers**, the Usenet subsystem mirrors the modular design of CLU's metadata providers: you connect a download client, add one or more Newznab indexers, and assign Usenet a priority ranking in [Source Priority](source-priority.md).
 
 ## How It Fits Together
 

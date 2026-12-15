@@ -4,7 +4,15 @@ description: Timeouts, timezone, cache, missing-issue rules, logging, and ComicI
 
 # System and Performance Settings
 
-Settings related to system performance and operations are managed on the **System and Performance** tab.
+!!! info "Where these live since v7.6"
+    The old **System and Performance** tab was split up when Settings became a sidebar:
+
+    * **Performance & Timeout**, **Timezone** and **Cache Management**: **System → Performance and Time**
+    * **Missing Issue Configuration**: **Library → Missing Issues**
+    * **Logging & Debugging**: **System → Logging**
+    * **ComicInfo.XML Update Settings**: **Library → Metadata Rules**
+
+    Each of those sections has its own **Save** button.
 
 !!! info "Scheduling moved to its own page"
     Index rebuilds, Metron sync, GetComics auto-download, and the other recurring jobs are no longer configured here — they're on the dedicated [**Schedules**](schedules.md) page (also in the gear <i class="bi bi-gear-fill"></i> menu).
@@ -62,6 +70,6 @@ These features update/clean the `ComicInfo.xml` inside archives. The process run
 
 ## Save & Restart
 
-**Save System & Performance Settings:** Saves any changes made on this tab.
+**Save:** each section saves its own settings with the **Save** button at its foot.
 
-**Restart App:** Only needed on the initial install and as a quick way to force a restart to reload config/settings changes. The Restart App button lives at the bottom of the [Personalization](personalization.md) tab.
+**Restart App:** rarely needed, since settings take effect without a restart. It's in the Settings page header's **More** menu.

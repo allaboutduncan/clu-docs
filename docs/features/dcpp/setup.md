@@ -4,12 +4,12 @@ description: Connect CLU to your AirDC++ Web Client and set the two target direc
 
 # Adding AirDC++
 
-You add AirDC++ from the **Download Clients** tab in [Settings](../app-settings/index.md), the same place [Usenet clients](../usenet/setup.md) live.
+You add AirDC++ under **Downloads → Clients and Indexers** in [Settings](../app-settings/index.md), the same place [Usenet clients](../usenet/setup.md) live.
 
 ![AirDC++ client setup](../../assets/download/dcpp-client-setup.png){: .center-image}
 
 /// caption
-Settings → Download Clients, with an AirDC++ client configured alongside an active SABnzbd.
+Settings → Downloads → Clients and Indexers, with an AirDC++ client configured alongside an active SABnzbd.
 ///
 
 !!! info "AirDC++ does not deactivate your Usenet client"

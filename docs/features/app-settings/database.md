@@ -12,7 +12,7 @@ description: Database stats, storage health, maintenance tools, and backups
 
     The corruption side — salvage, quarantined copies and the offline rescue script — has its own page: **[Database Recovery](database-recovery.md)**.
 
-The **Database** tab shows the health of CLU's SQLite database and lets you manage backups. Find it on the Settings page (gear <i class="bi bi-gear-fill"></i> menu → **Settings → Database**).
+The **Database** tab shows the health of CLU's SQLite database and lets you manage backups. Find it on the Settings page (gear <i class="bi bi-gear-fill"></i> menu → **Settings → System → Database**).
 
 ## Current Database
 

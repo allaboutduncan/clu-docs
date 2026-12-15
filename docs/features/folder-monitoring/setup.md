@@ -8,7 +8,7 @@ Folder Monitoring runs as an isolated background process to ensure continuous fi
 
 ## Docker Compose Configuration
 
-To enable folder monitoring, ensure your `docker-compose.yaml` mounts a secondary volume for incoming files and sets the `MONITOR=yes` environment flag:
+Folder monitoring needs a volume for incoming files. Make sure your `docker-compose.yaml` mounts one:
 
 ```yaml linenums="1"
 version: '3.9'
@@ -27,26 +27,24 @@ services:
         volumes:
             - "/path/to/local/config:/config"
             - "/path/to/local/cache:/cache"
-            # Main comic library (must be mapped to /data)
+            # Main comic library (/data is the default, not a requirement)
             - "/e/Comics:/data"
             # Secondary volume for incoming downloads
             - "/f/Downloads:/downloads"
         environment:
             - FLASK_ENV=production
-            # Enable folder monitoring background process
-            - MONITOR=yes
 ```
 
 Key configuration points:
 
 - **Secondary Volume Mount** (e.g. `"/f/Downloads:/downloads"`): Mounts your download client's destination directory into the container.
-- **`MONITOR=yes`**: Starts the dedicated background monitoring daemon inside the container.
 
-If you installed CLU without monitoring enabled, update your `docker-compose.yaml` with these values and restart the container (`docker compose up -d`).
+!!! info "`MONITOR=yes` is no longer used"
+    Since v7.0, monitoring is switched on and off in the app, not with an environment variable. If your compose file still sets `MONITOR`, you can remove it.
 
 ## Directory Configuration (WATCH & TARGET)
 
-Once monitoring is enabled, navigate to **Settings > File Processing** in the CLU web interface to assign your directory paths:
+Open **Settings → Files → Folder Monitoring** in the CLU web interface. Turn on **Enable Folder Monitoring** and assign your directory paths:
 
 ![Folder Monitoring Configuration](../../assets/monitor/monitor01.png){: .center-image }
 /// caption
