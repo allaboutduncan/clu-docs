@@ -27,7 +27,7 @@ volumes:
 ```
 
 !!! warning "`/config` is not optional"
-    Your **database** lives here too, not just `config.ini`. If `/config` isn't mapped, the database sits in the container's writable layer and is destroyed the next time the container is recreated — including on every image update. CLU flags this as a **Storage: `overlay`** alert on the [Database](database.md#storage-is-the-most-important-field-on-this-page) tab.
+    Your **database** lives here too, not just `config.ini`. If `/config` isn't mapped, the database sits in the container's writable layer and is destroyed the next time the container is recreated — including on every image update. CLU flags this as a **Storage: `overlay`** alert under [Settings → System → Database](database.md#storage-is-the-most-important-field-on-this-page).
 
     Map it to a **named Docker volume or a local path**. Not a network share — see [Database Recovery](database-recovery.md).
 

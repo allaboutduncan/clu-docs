@@ -9,7 +9,7 @@ description: Bring your Mylar3 watchlist, download client, Newznab indexers and 
 
 If you're moving from Mylar3, the importer brings your **watchlist** onto the [Pull List](pull-list/pull-list.md), along with your **SABnzbd or NZBGet client**, your **Newznab indexers** and your **ComicVine API key**. Nothing changes until you've reviewed a preview and clicked **Import selected**.
 
-Find it on the [Settings](app-settings/index.md) page, with the **Import from Mylar3** button above the tabs. It's also the **Mylar3 Import** step of [Guided Setup](../getting-started/guided-setup.md). Opened from there, the page has a **Back to Guided Setup** button.
+Find it on the [Settings](app-settings/index.md) page, under **Import from Mylar3** in the page header's **More** menu. It's also the **Mylar3 Import** step of [Guided Setup](../getting-started/guided-setup.md). Opened from there, the page has a **Back to Guided Setup** button.
 
 !!! warning "Store Owner only"
     Like Settings, the importer is [Store Owner](users/roles.md) only.
@@ -131,7 +131,7 @@ You can leave the page while it runs. The import keeps going, and the page picks
 !!! tip "Re-running is safe"
     A series already on the Pull List is skipped, never overwritten. If an import is cut short by Metron's daily limit, run it again the next day: it carries on with what's left.
 
-When it finishes, the page links to the **Pull List** and to **Settings → Download Clients**.
+When it finishes, the page links to the **Pull List** and to **Settings → Downloads → Clients and Indexers**.
 
 ## Related
 

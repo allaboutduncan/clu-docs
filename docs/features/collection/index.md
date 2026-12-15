@@ -134,3 +134,7 @@ In a [multi-user install](../users/index.md):
 
 - **Readers** see a clean browsing grid without action menus, Multi-Select, or bulk action bars (which are reserved for [Clerk](../users/roles.md) and Admin roles).
 - Content visibility is governed by [library and folder grants](../users/library-and-folder-access.md). **Recently Added** is automatically filtered to include only folders the current user has permission to view.
+
+## Reading in Other Apps
+
+Prefer a dedicated reader app? CLU serves an OPDS catalog that Panels, Chunky, KyBook and other apps can browse, search and stream pages from, and an issue you finish there is marked read in CLU. See [Reading in OPDS Apps](opds.md).

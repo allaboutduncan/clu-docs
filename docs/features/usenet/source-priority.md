@@ -6,7 +6,7 @@ description: Configure source priority and ranking across GetComics, Usenet, and
 
 **Source Priority** governs how CLU prioritizes and queries its three supported download sources: [Direct Downloads (GetComics)](../file-downloads/index.md), [Usenet](index.md), and [DC++](../dcpp/index.md).
 
-Source Priority is configured from the **Download Clients** tab in [Settings](../app-settings/index.md).
+Source Priority is configured under **Downloads → Clients and Indexers** in [Settings](../app-settings/index.md).
 
 ![Source Priority](../../assets/settings/source-priority.png){: .center-image }
 

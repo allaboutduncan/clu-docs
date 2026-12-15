@@ -87,7 +87,7 @@ There are two ways an account gets a token:
 
 ### OPDS
 
-OPDS readers authenticate with **HTTP Basic Auth** using the account's own username and password — not a token. `/opds/browse` and `/opds/to-read` filter to the authenticated user, and bad credentials return **401**. In [implicit-owner mode](index.md#the-two-operating-modes) OPDS stays auth-free exactly as before.
+OPDS reader apps sign in with either the account's username and password (**HTTP Basic Auth**) or one of these tokens, sent as `Authorization: Bearer <token>` *(new in v7.6)*. A token is the better choice when the app supports it: the app never stores your password, and you can revoke the token on its own. Every feed is filtered to the signed-in user, and bad credentials return **401**. In [implicit-owner mode](index.md#the-two-operating-modes) OPDS stays auth-free. See [Reading in OPDS Apps](../collection/opds.md).
 
 ### Revoking a token
 
@@ -103,7 +103,7 @@ Revoking takes effect immediately. Any client still using that token starts gett
 Import what you've read in Kavita into your CLU account. Nothing is sent to Kavita, and anything you've already read in CLU is left as it is. See [what gets imported](../app-settings/download-settings.md#what-gets-imported) for the full rules.
 
 !!! info "The Store Owner sets up the server first"
-    Until the Store Owner has added the Kavita server under [Settings → Download and API](../app-settings/download-settings.md#kavita-reading-sync), this pane shows *"Kavita sync has not been set up on this server"* and there is nothing to fill in.
+    Until the Store Owner has added the Kavita server under [Settings → Integrations → Komga and Kavita](../app-settings/download-settings.md#kavita-reading-sync), this pane shows *"Kavita sync has not been set up on this server"* and there is nothing to fill in.
 
 ### Linking your Kavita account
 

@@ -9,7 +9,7 @@ The **Schedules** page is where you configure CLU's recurring background jobs �
 Open it from the **gear <i class="bi bi-gear-fill"></i> menu** in the top navigation → **Schedules**.
 
 !!! info "Times are local, stored as UTC"
-    All schedule times are entered in **your local timezone** (set on the [Personalization](personalization.md) page) and stored internally as UTC. If your times look off, check that your timezone is set correctly.
+    All schedule times are entered in **your local timezone** (set under [Settings → System → Performance and Time](system-settings.md#timezone-settings)) and stored internally as UTC. If your times look off, check that your timezone is set correctly.
 
 !!! info "Moved in v6.0"
     Scheduling used to live on the System & Performance settings tab. In **v6.0** it has its own dedicated **Schedules** page, and a new **GetComics Scrape Index** schedule was added.

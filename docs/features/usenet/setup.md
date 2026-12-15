@@ -8,7 +8,7 @@ Your download client (**SABnzbd** or **NZBGet**) is the dedicated application th
 
 ![Download Clients settings](../../assets/settings/usenet-clients.png){: .center-image }
 
-Download clients are added and managed from the **Download Clients** tab in [Settings](../app-settings/index.md).
+Download clients are added and managed under **Downloads → Clients and Indexers** in [Settings](../app-settings/index.md).
 
 !!! info "Client Group Scope"
     CLU supports one active client per client group:

@@ -110,6 +110,7 @@ nav:
           - Library & Folder Access: features/users/library-and-folder-access.md
           - Per-User Data: features/users/personal-data.md
           - My Account: features/users/my-account.md
+          - Single Sign-On: features/users/single-sign-on.md
       - Notifications: features/app-settings/notifications.md
       - Personalization: features/app-settings/personalization.md
 
@@ -121,6 +122,7 @@ nav:
           - Issues: features/collection/issues.md
           - Reading: features/collection/reading.md
           - Reading Lists: features/collection/reading-lists.md
+          - Reading in OPDS Apps: features/collection/opds.md
           - Source Wall: features/collection/source-wall.md
       - Pull List:
           - features/pull-list/index.md

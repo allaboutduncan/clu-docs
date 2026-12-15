@@ -11,14 +11,14 @@ description: Salvage a corrupted CLU database, recover what's readable, and resc
 
 One of these is true:
 
-- The integrity badge on the [Database](database.md) tab is **red**.
+- The integrity badge on the [Database](database.md) section is **red**.
 - The [app log](logs.md) is reporting **`database disk image is malformed`**.
 - CLU won't start at all — go straight to [the offline rescue script](#the-offline-rescue-script).
 
 Everything here is reached from the gear <i class="bi bi-gear-fill"></i> menu → **Settings → Database**, except the rescue script, which runs from your host shell.
 
 !!! warning "Fix the cause, not just the file"
-    Before you do any of this, look at the **[Storage](database.md#storage-is-the-most-important-field-on-this-page)** field on the Database tab.
+    Before you do any of this, look at the **[Storage](database.md#storage-is-the-most-important-field-on-this-page)** field in the Database section.
 
     **A database on a network mount will corrupt again**, however cleanly you repair it today. CIFS/SMB, NFS and sshfs do not implement the file locking SQLite needs. Salvaging a database on a network share buys you days, not a fix.
 
@@ -61,7 +61,7 @@ Two buttons follow the report:
 
 ## Quarantined copies
 
-When CLU detects corruption it takes a **snapshot automatically** and quarantines it. These are listed on the Database tab alongside your backups, but they behave differently.
+When CLU detects corruption it takes a **snapshot automatically** and quarantines it. These are listed in the Database section alongside your backups, but they behave differently.
 
 - **They are never offered for restore.** A quarantined copy *is* the damaged file — restoring it would put you straight back where you started.
 - **They are downloadable**, because they are the only surviving copy of whatever was lost. If you need to extract something by hand, or send a file to someone who can look at it, this is the file to take.
@@ -107,7 +107,7 @@ Use the same `/config` volume or bind mount as your normal container — that's 
 Once you're running again:
 
 1. **Check the [Storage](database.md#storage-is-the-most-important-field-on-this-page) field.** If it doesn't say local disk, move the database before you do anything else.
-2. **Take a manual backup** from the Database tab, so you have a known-good copy of the recovered state.
+2. **Take a manual backup** from the Database section, so you have a known-good copy of the recovered state.
 3. **Watch [Recent database errors](database.md#recent-database-errors)** for a day or two. An empty list is the all-clear.
 
 ## Related

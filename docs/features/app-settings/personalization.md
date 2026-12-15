@@ -3,6 +3,9 @@ description: Set the site-default theme, dashboard layout and folder art style, 
 ---
 # Personalization
 
+!!! info "Where these live since v7.6"
+    The theme, page width, dashboard layout and folder thumbnail style are under **Settings → Appearance → Site Defaults**. [Recommendations](#recommendations) moved to **Settings → Integrations → Recommendations**. **Restart App** is in the Settings page header's **More** menu.
+
 Set the **site defaults** for the homepage layout, theme and folder cover art, and configure the AI recommendation service, from the Personalization page.
 
 !!! info "These are site defaults, not global settings"
@@ -78,7 +81,7 @@ There are two entry points:
 
 | From | Scope |
 | --- | --- |
-| **Settings → Personalization** | Every library. |
+| **Settings → Appearance → Site Defaults** | Every library. |
 | A top-level folder's <i class="bi bi-three-dots-vertical"></i> menu in the [collection grid](../collection/index.md) | That folder's contents. |
 
 It runs on a background thread with live progress in **Active Operations**, so a large library doesn't hit the gateway timeout the way the old in-request Generate-All-Missing did.

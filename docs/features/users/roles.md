@@ -30,7 +30,7 @@ CLU has three roles in a strict hierarchy — **`reader` < `clerk` < `owner`** �
 | [Download Status](../file-downloads/status.md) and grabbing from any source | Clerk |
 | Metadata scraping, Metadata History, [Source Wall](../collection/source-wall.md) | Clerk |
 | [App Logs](../app-settings/logs.md) | Clerk |
-| [Settings](../app-settings/index.md) — every tab | Store Owner |
+| [Settings](../app-settings/index.md) — every section | Store Owner |
 | **Users** — creating accounts, roles, library and folder grants | Store Owner |
 | Library and publisher create/edit/delete, provider credentials | Store Owner |
 | [Database tools](../app-settings/database.md), [Database Recovery](../app-settings/database-recovery.md), [Schedules](../app-settings/schedules.md), GCD import, restart, rebuild index | Store Owner |

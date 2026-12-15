@@ -2,6 +2,16 @@
 
 The settings on this page are related to downloading files and connecting to various APIs for information OTHER than metadata. That is covered in the [Metadata Providers](metadata.md) page.
 
+!!! info "Where these live since v7.6"
+    The old **Download and API** tab was split up when Settings became a sidebar:
+
+    * **API Download Configuration** (custom headers), **Download Provider Priority**, **PixelDrain API Key** and the **GetComics Wanted Issues Simulation**: **Downloads → Direct Downloads**
+    * **Search Variant Settings**: **Downloads → Search Variants**
+    * **Client API Access** and **OPDS Reader Apps**: **Integrations → API and OPDS**
+    * **Komga** and **Kavita Reading Sync**: **Integrations → Komga and Kavita**
+
+    Each of those sections has its own **Save** button.
+
 ### API Download Configuration <a href="#api-configuration" id="api-configuration"></a>
 
 ![Download and API Settings](../../assets/settings/download-settings.png){: .center-image}
@@ -26,7 +36,7 @@ This section allows you to set the priority of the download providers. This is u
 Use the up and down arrows to move the download providers up and down in the list. The higher the provider is in the list, the higher the priority it has. If one provider fails, the download will be retried with the next provider in the list.
 
 !!! info "Usenet download clients"
-    Usenet (SABnzbd / NZBGet) and DC++ clients and Newznab indexers are configured on the **Download Clients** tab, not here. See [Usenet Downloads](../usenet/index.md) and [DC++ Downloads](../dcpp/index.md) for setup, and [Source Priority](../usenet/source-priority.md) for choosing between GetComics, Usenet and DC++.
+    Usenet (SABnzbd / NZBGet) and DC++ clients and Newznab indexers are configured under **Settings → Downloads → Clients and Indexers**, not here. See [Usenet Downloads](../usenet/index.md) and [DC++ Downloads](../dcpp/index.md) for setup, and [Source Priority](../usenet/source-priority.md) for choosing between GetComics, Usenet and DC++.
 
 ### PixelDrain API Key
 
@@ -109,7 +119,13 @@ Alongside it, every account has its own tokens, minted either by that user from 
 - **Reader and Clerk tokens are library-scoped.** A token can't reach files outside its user's [library and folder grants](../users/library-and-folder-access.md) — the same 403s apply as in the browser.
 - `/api/insights` accepts the same tokens as an optional header. Without one it reports the Store Owner's numbers, so existing tokenless widgets are unchanged.
 
-**OPDS** does not use tokens at all: OPDS readers authenticate with **HTTP Basic Auth** using the account's own username and password, and `/opds/browse` and `/opds/to-read` filter to that user. In implicit-owner mode OPDS stays auth-free exactly as before.
+**OPDS** reader apps sign in with the account's username and password (HTTP Basic Auth) or a per-user token as `Authorization: Bearer <token>` *(new in v7.6)*. Every feed is filtered to the signed-in user. In implicit-owner mode OPDS stays auth-free. See [Reading in OPDS Apps](../collection/opds.md).
+
+## OPDS Reader Apps
+
+!!! info "New in v7.6"
+
+**Mark issues read when finished in an OPDS reader app** is on by default. When it's on, an issue you read to the end in a reader app is marked read for your account. Turn it off if your app downloads issues in a way that gets marked by mistake. See [Read tracking](../collection/opds.md#read-tracking) for how CLU decides.
 
 <!-- TODO: screenshot — Client API Access token + browse-mode toggle -->
 
@@ -205,7 +221,7 @@ No one's auth key is ever shown here. Keys are stored encrypted.
 
 ### Save and Sync Everyone Now
 
-- **Save:** The Kavita settings are saved with the **Save** button for the Download and API tab.
+- **Save:** The Kavita settings are saved with the **Komga and Kavita** section's **Save** button.
 - **Sync Everyone Now:** Saves any unsaved Kavita settings, then starts a sync for every linked user in the background. Only one Kavita sync runs at a time, so this is refused while another one (scheduled, or started by a user) is still going.
 
 There is no **Test Connection** button here. The connection is tested when a user saves their auth key.

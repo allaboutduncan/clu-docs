@@ -4,7 +4,7 @@ description: Add, edit, deactivate, and delete CLU user accounts from Settings
 
 # Managing Users
 
-Accounts are managed from the **Users** tab in [Settings](../app-settings/index.md), reached from the **gear <i class="bi bi-gear-fill"></i> menu**. The tab is **Store Owner only** — Readers and Clerks cannot see it, and cannot reach it by URL.
+Accounts are managed on the **Users** page, reached from the **gear <i class="bi bi-gear-fill"></i> menu** or from **System → Users** in the [Settings](../app-settings/index.md) sidebar. The page is **Store Owner only** — Readers and Clerks cannot see it, and cannot reach it by URL.
 
 ![Users list](../../assets/users/users-list.png){: .center-image}
 

@@ -6,7 +6,7 @@ description: Add and manage Newznab indexers for Usenet comic search in CLU.
 
 Indexers function as the search engines of Usenet. When searching for a missing comic, CLU queries your configured **Newznab** indexers for releases matching the wanted series and issue, then passes the matching `.nzb` release directly to your [download client](setup.md).
 
-Indexers are configured in the **Download Clients** tab in [Settings](../app-settings/index.md).
+Indexers are configured under **Downloads → Clients and Indexers** in [Settings](../app-settings/index.md).
 
 ![Newznab indexers](../../assets/settings/usenet-indexers.png){: .center-image }
 
